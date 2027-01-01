@@ -6,16 +6,16 @@ window.ALBUMS = [
   //
   {
     date: "2026-06-09",
-    title: "Attending a tour with UNSWAVSOC through the SYD airfeild",
+    title: "Attending a tour with UNSWAVSOC through the SYD airfield",
     location: "Sydney Airport, Sydney",
     slug: "20260609_UNSWAVSOC_AirfeildTour",
     cover: "albums/20260609_UNSWAVSOC_AirfeildTour/show.jpg",
-    description: "My very first time getting on airfeild of such a big international airport",
+    description: "My very first time getting on airfield of such a big international airport",
     drive_url: "jackeejiang.cc"
   },
   {
     date: "2026-06-08",
-    title: "Biritish Royal Air Force A400M(ZM404) leaving SYD for CBR",
+    title: "British Royal Air Force A400M(ZM404) leaving SYD for CBR",
     location: "Sydney Airport, Sydney",
     slug: "20260608_YSSY_RAFA400m",
     cover: "albums/20260608_YSSY_RAFA400m/show.jpg",
@@ -24,7 +24,7 @@ window.ALBUMS = [
   },
   {
     date: "2026-05-16",
-    title: "UNSWFC 2 - 0 Rockadale",
+    title: "UNSWFC 2 - 0 Rockdale",
     location: "Village Green, UNSW",
     slug: "20260516_UNSWFC_VillageGreen",
     cover: "albums/20260516_UNSWFC_VillageGreen/show.jpg",
@@ -46,12 +46,12 @@ window.ALBUMS = [
     location: "Village Green, UNSW",
     slug: "20260509_UNSWFC_VillageGreen_WomenFG",
     cover: "albums/20260509_UNSWFC_VillageGreen_WomenFG/show.jpg",
-    description: "Our grils are always the best!",
+    description: "Our girls are always the best!",
     drive_url: "https://drive.google.com/drive/folders/1UJLcnWjdL2ZJnBdh4S4mQ-rSmsM_oVSp?usp=drive_link"
   },
   {
     date: "2026-05-02",
-    title: "UNSWFC 2 - 2 BlacktownCity",
+    title: "UNSWFC 2 - 2 Blacktown City",
     location: "Village Green, UNSW",
     slug: "20260502_UNSWFC_VillageGreen",
     cover: "albums/20260502_UNSWFC_VillageGreen/show.jpg",
@@ -64,7 +64,7 @@ window.ALBUMS = [
     location: "Sydney Airport, Sydney",
     slug: "20260425_YSSY_Beach",
     cover: "albums/20260425_YSSY_Beach/show.jpg",
-    description: "Qatar Airway OW livery A35k landing at 16L SYD",
+    description: "Qatar Airways OW livery A35k landing at 16L SYD",
     drive_url: "https://drive.google.com/drive/folders/1pHIk-hH65lH-TS8qAEHrX-ZxC7OveeqK?usp=sharing"
   },
   {

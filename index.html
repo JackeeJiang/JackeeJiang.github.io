@@ -157,6 +157,11 @@
         }
 
         /* === Research / Photography 场景 === */
+        /* 整屏可点;iOS Safari 只对"可点击"的元素触发 click,cursor: pointer 不能删 */
+        .scene-research, .scene-photography {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
         .scene-title {
             font-size: clamp(4rem, 13vw, 10rem);
             color: #ffffff;
@@ -329,7 +334,9 @@
                 if (url) window.location.href = url;
             };
             window.addEventListener('keydown', enter);
-            window.addEventListener('click', enter);
+            // 点击绑在场景元素上:iOS Safari 点空白处时,click 不会传到 window
+            scenes['-1'].addEventListener('click', enter);
+            scenes['1'].addEventListener('click', enter);
 
             // Home 场景上下两个提示按钮:点击直接切到对应场景并跳转
             document.querySelectorAll('.home-hint').forEach((btn) => {
