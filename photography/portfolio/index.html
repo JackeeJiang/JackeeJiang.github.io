@@ -782,7 +782,7 @@
             };
             // align:把页面对齐到跳转目标;用户自己滑动或操作后解除
             let align = null;
-            const jumpTo = (fn) => { align = fn; jumping = true; waitStill(); fn('smooth'); };
+            const jumpTo = (fn, behavior = 'smooth') => { align = fn; jumping = true; waitStill(); fn(behavior); };
             ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
                 window.addEventListener(type, () => { align = null; }, { passive: true, capture: true }));
             page.addEventListener('scroll', () => { if (jumping) waitStill(); }, { passive: true });
@@ -948,17 +948,23 @@
             fetch('portfolio.json', { cache: 'no-cache' })
                 .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
                 .then(render)
+                .then(() => jumpToHash('instant'))
                 .catch(() => {
                     list.innerHTML = '<p class="empty-state">Unable to load portfolio.</p>';
                 });
 
+            // 跳到某个类别的第一张照片
+            const jumpToType = (type, behavior) => {
+                const first = [...list.querySelectorAll('.item')].find(item => item.dataset.type === type);
+                if (first) jumpTo(b => first.scrollIntoView({ behavior: b, block: 'start' }), behavior);
+            };
+            // 网址末尾加 #aviation 或 #sport,打开后直接到对应类别
+            const jumpToHash = (behavior) => jumpToType(location.hash.slice(1).toLowerCase(), behavior);
+            window.addEventListener('hashchange', () => jumpToHash('instant'));
+
             // 顶部类别跳转
             document.querySelectorAll('.jump-bar button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const first = list.querySelector(`.item[data-type="${btn.dataset.jump}"]`);
-                    if (!first) return;
-                    jumpTo(behavior => first.scrollIntoView({ behavior, block: 'start' }));
-                });
+                btn.addEventListener('click', () => jumpToType(btn.dataset.jump));
             });
 
             // 回到顶部
