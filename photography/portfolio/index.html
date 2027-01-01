@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Photography — Jackee Jiang</title>
+    <meta name="description" content="Editorial portfolio of Jackee Jiang, an NPL NSW accredited photographer based in Sydney, covering sport, aviation news and special events.">
+
+    <!-- 分享预览卡片(预览图用 1.jpg,即体育类第一张) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jackeejiang.cc/photography/portfolio/">
+    <meta property="og:title" content="Jackee Jiang — Editorial Portfolio">
+    <meta property="og:description" content="NPL NSW accredited photographer based in Sydney, covering sport, aviation news and special events.">
+    <meta property="og:image" content="https://jackeejiang.cc/photography/portfolio/1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jackee Jiang — Editorial Portfolio">
+    <meta name="twitter:description" content="NPL NSW accredited photographer based in Sydney, covering sport, aviation news and special events.">
+    <meta name="twitter:image" content="https://jackeejiang.cc/photography/portfolio/1.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+
+        :root {
+            /* 顶部固定跳转按钮占用的高度 */
+            --bar-h: 4rem;
+            /* 电脑端每屏两条 */
+            --row-h: calc((100vh - var(--bar-h)) / 2);
+        }
+
+        body {
+            font-family: 'Noto Serif', 'Noto Serif SC', "SimSun", "宋体", serif;
+            color: #ffffff;
+            /* 与 /photography/ 同一张背景 */
+            background-color: #111;
+            background-image: url('../../bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at center,
+                rgba(0,0,0,0.55) 0%,
+                rgba(0,0,0,0.35) 60%,
+                rgba(0,0,0,0.25) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overflow-anchor: none; /* 照片加载引起的高度变化由脚本补偿 */
+            scroll-behavior: smooth;
+            padding: calc(var(--bar-h) + 0.6rem) 6% 5rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.25) transparent;
+        }
+        .page::-webkit-scrollbar { width: 8px; }
+        .page::-webkit-scrollbar-track { background: transparent; }
+        .page::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 4px; }
+        .page::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+        /* 顶部:返回 + 导航(与其他页面一致) */
+        header.top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            max-width: 1400px;
+            margin: 0 auto 3.5rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: 'Pinyon Script', 'Noto Serif', cursive;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            color: #ffffff;
+            text-decoration: none;
+            line-height: 1;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+            padding-bottom: 0.1em;
+        }
+        .brand .home-back {
+            font-family: 'Noto Serif', serif;
+            font-size: 0.75rem;
+            font-style: italic;
+            letter-spacing: 0.15em;
+            color: rgba(255,255,255,0.6);
+            display: block;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .brand:hover .home-back { color: rgba(255,255,255,0.95); }
+
+        nav.top-nav {
+            display: flex;
+            gap: 2.2rem;
+            font-family: 'Noto Serif', 'Noto Serif SC', serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            align-items: center;
+        }
+        nav.top-nav a {
+            color: rgba(255, 255, 255, 0.88);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 3px;
+            transition: color 0.3s ease;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+        }
+        nav.top-nav a.current { color: rgba(255,255,255,0.5); pointer-events: none; }
+        nav.top-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        nav.top-nav a:hover { color: #ffffff; }
+        nav.top-nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        /* Contact 按钮:与 /photography/ 页面完全一致(不设文字颜色) */
+        nav.top-nav button {
+            background: none;
+            border: none;
+            font: inherit;
+            letter-spacing: inherit;
+            cursor: pointer;
+        }
+
+        /* === 顶部固定的类别跳转按钮 === */
+        .jump-bar {
+            position: fixed;
+            top: 0.9rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            gap: 0.7rem;
+            pointer-events: none; /* 按钮之间的空隙不挡住下面的内容 */
+        }
+        .jump-bar button {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.88);
+            padding: 0.45rem 1.15rem;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 999px;
+            background: rgba(0,0,0,0.38);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            white-space: nowrap;
+            pointer-events: auto;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        .jump-bar button:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.6);
+            color: #ffffff;
+        }
+
+        /* === 顶部简介 === */
+        .intro {
+            max-width: 1400px;
+            margin: 0 auto 3.5rem;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+        }
+        .intro-eyebrow {
+            font-style: italic;
+            font-size: 0.82rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+        }
+        .intro-name {
+            margin-top: 0.8rem;
+            font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        .intro-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.4rem 1.1rem;
+            border: 1px solid rgba(255,255,255,0.55);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(255,255,255,0.08);
+        }
+        .intro-line {
+            margin-top: 1rem;
+            font-size: 1.02rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+        }
+        .intro-contact {
+            margin-top: 0.3rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.6);
+        }
+        .intro-contact a {
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .intro-contact a:hover { color: #ffffff; border-color: #ffffff; }
+
+        /* === 作品列表:一条一条横排 === */
+        .list {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 类别小标题 */
+        .group + .group { margin-top: 3rem; }
+        .group-title {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            font-family: 'Noto Serif', 'Noto Serif SC', serif;
+            font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+            font-weight: 500;
+            font-style: normal;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+        }
+        .group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.28);
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 58% 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: var(--row-h);
+            padding: 1.6rem 0;
+            scroll-margin-top: calc(var(--bar-h) + 0.2rem);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUp 0.9s ease-out forwards;
+        }
+        .item + .item { border-top: 1px solid rgba(255,255,255,0.14); }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .media {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        /* 照片外框:尺寸完全跟随照片本身,不裁切不拉伸 */
+        .shot {
+            position: relative;
+            max-width: 100%;
+            min-width: 0;
+            line-height: 0;
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+            cursor: zoom-in;
+        }
+        .shot img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(var(--row-h) - 3.2rem);
+            transition: opacity 0.45s ease;
+        }
+
+        /* 照片加载完之前的占位框 */
+        .shot.pending {
+            height: calc(var(--row-h) - 3.2rem);
+            aspect-ratio: 16 / 9;
+            background: rgba(255,255,255,0.08);
+        }
+        .shot.pending img { position: absolute; opacity: 0; }
+
+        /* 手机端点击照片后在原位显示的全部信息 */
+        .shot-info {
+            position: absolute;
+            inset: 0;
+            padding: 1rem 1.1rem;
+            overflow-y: auto;
+            line-height: normal;
+            text-align: left;
+            color: #111111;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+        }
+        .shot.active img { opacity: 0.14; }
+        .shot.active .shot-info { opacity: 1; pointer-events: auto; }
+
+        .shot-info .si-title { font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+        .shot-info .si-meta {
+            margin-top: 0.35rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            line-height: 1.6;
+            color: #111111;
+        }
+        .shot-info .si-dateline { margin-top: 0.7rem; font-size: 0.78rem; line-height: 1.6; }
+        .shot-info .si-context { margin-top: 0.5rem; font-size: 0.74rem; line-height: 1.6; font-style: italic; color: #333333; }
+        .shot-info .si-drive {
+            display: inline-block;
+            margin-top: 0.7rem;
+            font-size: 0.76rem;
+            font-style: italic;
+            color: #111111;
+        }
+
+        /* 右侧照片信息(白字) */
+        .info {
+            min-width: 0;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+        }
+        .info-title {
+            font-family: 'Noto Serif', 'Noto Serif SC', serif;
+            font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+            font-weight: 500;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+        /* 事件 · 地址:与 /photography/ 相册的日期地点同款字体,颜色和大小同下方日期行 */
+        .info-meta {
+            margin-top: 0.6rem;
+            font-family: 'Noto Serif', 'Noto Serif SC', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .info-dateline {
+            margin-top: 1.3rem;
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.9);
+        }
+        /* 日期行里的日期:斜体,小一号 */
+        .dl-date { font-style: italic; font-size: 0.88em; }
+        .info-context {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            font-style: italic;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.72);
+        }
+        .info-drive {
+            display: inline-block;
+            position: relative;
+            margin-top: 1.3rem;
+            padding-bottom: 3px;
+            font-size: 0.82rem;
+            font-style: italic;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .info-drive::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0.35);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .info-drive:hover { color: #ffffff; }
+        .info-drive:hover::after { transform: scaleX(1); }
+        .info-hint { display: none; }
+
+        .empty-state {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+            padding: 4rem 0;
+        }
+
+        /* 底部版权声明 */
+        .site-footer {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-style: italic;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.4);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+            line-height: 1.6;
+        }
+
+        /* === 回到顶部 === */
+        .to-top {
+            position: fixed;
+            right: 1.6rem;
+            bottom: 1.6rem;
+            z-index: 50;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(0,0,0,0.38);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: rgba(255,255,255,0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease, background 0.3s ease, color 0.3s ease;
+        }
+        .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .to-top:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+        .to-top svg { width: 18px; height: 18px; }
+
+        /* === 电脑端点击照片:几乎全屏查看 === */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            /* 压暗的页面,放大的照片像是覆盖在页面上 */
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .lightbox.active { opacity: 1; pointer-events: auto; }
+        .lightbox img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 96vw;
+            max-height: 94vh;
+            border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.4rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.75);
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .lightbox-close:hover { color: #fff; transform: rotate(90deg); }
+
+        /* === Contact Modal(与其他页面一致) === */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            z-index: 100;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-box {
+            width: min(680px, 90vw);
+            background: rgba(18,18,18,0.92);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            overflow: hidden;
+            transform: translateY(14px);
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+
+        .modal-divider { background: rgba(255,255,255,0.15); }
+
+        .modal-option {
+            padding: 3rem 1.8rem;
+            text-align: center;
+            text-decoration: none;
+            color: rgba(255,255,255,0.92);
+            font-family: 'Noto Serif', 'Noto Serif SC', serif;
+            transition: background 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            min-height: 220px;
+        }
+        .modal-option:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .modal-option .mo-icon { width: 30px; height: 30px; opacity: 0.85; }
+        .modal-option .mo-label {
+            font-size: 0.95rem;
+            font-style: italic;
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+        }
+        .modal-option .mo-sub {
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .modal-close:hover { color: #fff; transform: rotate(90deg); }
+
+        /* === 响应式 === */
+        @media (max-width: 900px) {
+            header.top { margin-bottom: 2.5rem; }
+            nav.top-nav { gap: 1.4rem; font-size: 0.82rem; }
+            .item { gap: 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .modal-box {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1px 1fr;
+            }
+            .modal-divider { height: 1px; width: 100%; }
+            .modal-option { min-height: 150px; padding: 2rem 1.2rem; }
+        }
+
+        /* 手机端:竖向排列,文字在照片下面;横图一屏两条,竖图一屏一条 */
+        @media (max-width: 700px) {
+            :root {
+                --bar-h: 4rem;
+                --screen-h: calc(100vh - var(--bar-h));
+            }
+            @supports (height: 100svh) {
+                :root { --screen-h: calc(100svh - var(--bar-h)); }
+            }
+
+            .page { padding: calc(var(--bar-h) + 0.4rem) 1.2rem 3rem; }
+            body { background-attachment: scroll; }
+            header.top {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                align-items: center;
+            }
+            nav.top-nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem 1.5rem;
+            }
+            .brand .home-back { display: inline-block; margin-bottom: 0.2rem; }
+
+            .intro { text-align: center; margin-bottom: 2.5rem; }
+            .intro-eyebrow { font-size: 0.72rem; letter-spacing: 0.24em; }
+            .intro-badge { font-size: 0.68rem; letter-spacing: 0.12em; padding: 0.35rem 0.9rem; }
+            .intro-line { font-size: 0.92rem; }
+            .intro-contact { font-size: 0.78rem; }
+            .group + .group { margin-top: 2rem; }
+            .group-title { justify-content: center; text-align: center; }
+            .group-title::before {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: rgba(255,255,255,0.28);
+            }
+
+            /* 手机屏幕窄:按钮栏占满宽度,长按钮文字可以折成两行 */
+            .jump-bar {
+                top: 0.7rem;
+                left: 0.8rem;
+                right: 0.8rem;
+                transform: none;
+                justify-content: center;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .jump-bar button {
+                font-size: 0.72rem;
+                padding: 0.4rem 0.9rem;
+                letter-spacing: 0.04em;
+                white-space: normal;
+                line-height: 1.3;
+                text-align: center;
+            }
+            .jump-bar button[data-jump="sport"] { flex-shrink: 0; }
+
+            .item {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+                align-content: center;
+                min-height: calc(var(--screen-h) / 2);
+                padding: 1.1rem 0;
+                text-align: center;
+            }
+            .item.portrait { min-height: var(--screen-h); }
+
+            .shot { cursor: pointer; }
+            .shot.pending { width: 100%; height: auto; }
+            .shot.pending.active { background: #ffffff; }
+            .shot img { max-height: calc(var(--screen-h) / 2 - 7.2rem); }
+            .item.portrait .shot img { max-height: calc(var(--screen-h) - 7.2rem); }
+
+            .info-title { font-size: 0.98rem; }
+            .info-meta { margin-top: 0.3rem; font-size: 0.74rem; }
+            .info-dateline, .info-context, .info-drive { display: none; }
+            .info-hint {
+                display: block;
+                margin-top: 0.35rem;
+                font-size: 0.72rem;
+                font-style: italic;
+                letter-spacing: 0.08em;
+                color: rgba(255,255,255,0.55);
+            }
+
+            .to-top { right: 1rem; bottom: 1rem; width: 42px; height: 42px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="jump-bar">
+        <button type="button" data-jump="sport">Jump to Sport</button>
+        <button type="button" data-jump="aviation">Jump to Aviation News &amp; Special Events</button>
+    </div>
+
+    <main class="page" id="page">
+        <header class="top">
+            <a class="brand" href="../">
+                <span class="home-back">← Back to Photography</span>
+                Portfolio
+            </a>
+            <nav class="top-nav">
+                <a href="./" class="current">Portfolio</a>
+                <a href="../about-me/">About Me</a>
+                <button type="button" id="open-contact">Contact me for Photo service</button>
+                <a href="../my-gear/">My Gear</a>
+            </nav>
+        </header>
+
+        <section class="intro">
+            <p class="intro-eyebrow">Editorial Portfolio</p>
+            <h1 class="intro-name">Jackee Jiang</h1>
+            <p class="intro-badge">NPL NSW Accredited Photographer</p>
+            <p class="intro-line">Sydney-based photographer covering sport, aviation news and special events.</p>
+            <p class="intro-contact">Contact: <a href="mailto:jjq1972556423@outlook.com">jjq1972556423@outlook.com</a></p>
+        </section>
+
+        <section class="list" id="portfolio-list">
+            <p class="empty-state">Loading portfolio…</p>
+        </section>
+
+        <footer class="site-footer">
+            © <span id="copyright-year">2026</span> Jackee Jiang. All rights reserved.
+        </footer>
+    </main>
+
+    <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <!-- 电脑端全屏查看 -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <button class="lightbox-close" id="close-lightbox" aria-label="Close">×</button>
+        <img id="lightbox-img" alt="">
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <button class="modal-close" id="close-contact" aria-label="Close">×</button>
+            <a class="modal-option" href="mailto:jjq1972556423@outlook.com">
+                <svg class="mo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <span class="mo-label">Contact me through Email</span>
+                <span class="mo-sub">jjq1972556423@outlook.com</span>
+            </a>
+            <div class="modal-divider"></div>
+            <a class="modal-option" href="https://www.instagram.com/cztjcztj/" target="_blank" rel="noopener noreferrer">
+                <svg class="mo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+                <span class="mo-label">Contact me through Instagram</span>
+                <span class="mo-sub">@cztjcztj</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const page = document.getElementById('page');
+            const list = document.getElementById('portfolio-list');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const isMobile = () => window.matchMedia('(max-width: 700px)').matches;
+
+            // 体育在上,航空在下;类别内部按编号从小到大
+            const TYPE_ORDER = ['sport', 'aviation'];
+            // 页面上显示的类别名(JSON 里的 type 仍写 sport / aviation)
+            const TYPE_LABELS = { sport: 'Sport', aviation: 'Aviation News & Special Events' };
+
+            // 点按钮跳转的滚动过程中,先不加载、不改变照片高度,停稳后再做,避免落点偏移
+            let jumping = false;
+            let jumpTimer;
+            let queue = [];
+            const whenStill = (fn) => { if (jumping) queue.push(fn); else fn(); };
+            const waitStill = () => {
+                clearTimeout(jumpTimer);
+                jumpTimer = setTimeout(() => {
+                    jumping = false;
+                    const tasks = queue;
+                    queue = [];
+                    tasks.forEach(fn => fn());
+                    if (align) align('instant');
+                }, 200);
+            };
+            // align:把页面对齐到跳转目标;用户自己滑动或操作后解除
+            let align = null;
+            const jumpTo = (fn) => { align = fn; jumping = true; waitStill(); fn('smooth'); };
+            ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+                window.addEventListener(type, () => { align = null; }, { passive: true, capture: true }));
+            page.addEventListener('scroll', () => { if (jumping) waitStill(); }, { passive: true });
+
+            // 打开页面时提前加载的张数:整页前 20 张 + 航空类前 5 张,其余滑到附近再加载
+            const PRELOAD_FIRST = 20;
+            const PRELOAD_AVIATION = 5;
+
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+            // 链接漏写 https:// 时自动补上;空链接或其他协议不跳转
+            const safeUrl = (u) => {
+                const url = String(u || '').trim();
+                if (/^https?:\/\//i.test(url)) return url;
+                if (!url || /^[a-z][a-z0-9+.-]*:/i.test(url)) return '#';
+                return 'https://' + url.replace(/^\/+/, '');
+            };
+            // 城市国家 + 日期:Sydney, Australia 18-Sep-26
+            // 城市国家和日期都直接照搬 JSON 里的写法,中间用一个空格隔开,日期用斜体
+            const dateline = (p) => {
+                const place = String(p.city_country || '').trim();
+                const when = String(p.date || '').trim();
+                const parts = [];
+                if (place) parts.push(esc(place));
+                if (when) parts.push(`<span class="dl-date">${esc(when)}</span>`);
+                return parts.join(' ');
+            };
+            // 容错:类型不区分大小写、忽略首尾空格;exclusive 写 true 或 "true" 都算
+            const typeOf = (p) => String(p.type ?? '').trim().toLowerCase();
+            const isExclusive = (p) => p.exclusive === true || String(p.exclusive ?? '').trim().toLowerCase() === 'true';
+            // JSON 里 exclusive 为 true 时,日期后面加上独家标注
+            const datelineText = (p) => dateline(p) + (isExclusive(p) ? ' (My exclusive photo)' : '');
+            // context 只给需要特别说明的照片写,留空就不显示
+            const contextHtml = (p, cls) => String(p.context || '').trim() ? `<p class="${cls}">${esc(p.context)}</p>` : '';
+            // 事件 · 地址
+            const metaLine = (p) => [p.event, p.address].filter(Boolean).map(esc).join(' · ');
+
+            const render = (photos) => {
+                const sorted = photos
+                    .filter(p => TYPE_ORDER.includes(typeOf(p)))
+                    .sort((a, b) => TYPE_ORDER.indexOf(typeOf(a)) - TYPE_ORDER.indexOf(typeOf(b)) || a.id - b.id);
+
+                if (!sorted.length) {
+                    list.innerHTML = '<p class="empty-state">No photos yet.</p>';
+                    return;
+                }
+
+                const itemHtml = (p, i) => {
+                    const drive = esc(safeUrl(p.drive_url));
+                    return `
+                    <article class="item" data-type="${typeOf(p)}" style="animation-delay:${Math.min(i * 80, 600)}ms">
+                        <div class="media">
+                            <div class="shot pending">
+                                <img data-src="${esc(p.id)}.jpg" alt="${esc(p.title)}">
+                                <div class="shot-info">
+                                    <p class="si-title">${esc(p.title)}</p>
+                                    <p class="si-meta">${metaLine(p)}</p>
+                                    <p class="si-dateline">${datelineText(p)}</p>
+                                    ${contextHtml(p, 'si-context')}
+                                    <a class="si-drive" href="${drive}" target="_blank" rel="noopener noreferrer">View full-resolution image</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info">
+                            <h3 class="info-title">${esc(p.title)}</h3>
+                            <p class="info-meta">${metaLine(p)}</p>
+                            <p class="info-dateline">${datelineText(p)}</p>
+                            ${contextHtml(p, 'info-context')}
+                            <a class="info-drive" href="${drive}" target="_blank" rel="noopener noreferrer">View full-resolution image</a>
+                            <p class="info-hint">Tap image for details</p>
+                        </div>
+                    </article>`;
+                };
+
+                // 按类别分组,每组前加小标题
+                list.innerHTML = TYPE_ORDER.map(type => {
+                    const photos = sorted.filter(p => typeOf(p) === type);
+                    if (!photos.length) return '';
+                    return `
+                    <div class="group" data-group="${type}">
+                        <h2 class="group-title">${esc(TYPE_LABELS[type])}</h2>
+                        ${photos.map(p => itemHtml(p, sorted.indexOf(p))).join('')}
+                    </div>`;
+                }).join('');
+
+                // 照片加载完:去掉占位框,并识别横/竖图(手机端竖图一屏一条)
+                const settle = (img) => {
+                    const item = img.closest('.item');
+                    const above = item.getBoundingClientRect().bottom <= 100; // 已经滑过去的照片
+                    const before = item.offsetHeight;
+                    img.closest('.shot').classList.remove('pending');
+                    item.classList.toggle('portrait', img.naturalHeight > img.naturalWidth);
+                    // 上方的照片变高时同步补偿滚动位置,让眼前的内容不跳动
+                    const grown = item.offsetHeight - before;
+                    if (align) align('instant');
+                    else if (above && grown) page.scrollBy({ top: grown, behavior: 'instant' });
+                };
+                // 换了同名照片也能显示新图:先问服务器照片的当前版本,再把版本号加到网址后面
+                // 照片没换时网址不变,继续用浏览器缓存;查不到版本就按原网址加载
+                const versioned = async (src) => {
+                    try {
+                        const r = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+                        const h = r.headers;
+                        const version = h.get('ETag') || [h.get('Last-Modified'), h.get('Content-Length')].filter(Boolean).join(' ');
+                        return r.ok && version ? `${src}?v=${encodeURIComponent(version)}` : src;
+                    } catch {
+                        return src;
+                    }
+                };
+                const load = (img, priority) => {
+                    if (!img.dataset.src) return;
+                    img.addEventListener('load', () => whenStill(() => settle(img)), { once: true });
+                    img.addEventListener('error', () => whenStill(() => settle(img)), { once: true });
+                    img.fetchPriority = priority;
+                    img.ready = versioned(img.dataset.src).then(src => { img.src = src; });
+                    delete img.dataset.src;
+                };
+
+                const items = [...list.querySelectorAll('.item')];
+                const imgOf = (item) => item.querySelector('.shot img');
+                items.slice(0, PRELOAD_FIRST).forEach((item, i) => load(imgOf(item), i < 3 ? 'high' : 'low'));
+                items.filter(item => item.dataset.type === 'aviation').slice(0, PRELOAD_AVIATION)
+                    .forEach(item => load(imgOf(item), 'low'));
+
+                // 其余照片:距离屏幕约两屏时开始加载;停留 150ms 才算,点跳转快速掠过的不加载
+                const timers = new Map();
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(({ target, isIntersecting }) => {
+                        clearTimeout(timers.get(target));
+                        if (!isIntersecting) return;
+                        const tryLoad = () => {
+                            if (jumping) { timers.set(target, setTimeout(tryLoad, 150)); return; }
+                            observer.unobserve(target);
+                            load(imgOf(target), 'auto');
+                        };
+                        timers.set(target, setTimeout(tryLoad, 150));
+                    });
+                }, { root: page, rootMargin: '200% 0px' });
+                items.filter(item => imgOf(item).dataset.src).forEach(item => observer.observe(item));
+
+                let opened = null; // 最近一次点开放大的照片
+                list.querySelectorAll('.shot').forEach(shot => {
+                    shot.addEventListener('click', (e) => {
+                        if (e.target.closest('a')) return; // 点链接直接跳转
+                        if (isMobile()) {
+                            shot.classList.toggle('active');
+                        } else {
+                            const img = shot.querySelector('img');
+                            load(img, 'high');
+                            lightboxImg.removeAttribute('src');
+                            lightboxImg.alt = img.alt;
+                            lightbox.classList.add('active');
+                            opened = img;
+                            img.ready.then(() => { if (opened === img) lightboxImg.src = img.src; });
+                        }
+                    });
+                });
+            };
+
+            fetch('portfolio.json', { cache: 'no-cache' })
+                .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(render)
+                .catch(() => {
+                    list.innerHTML = '<p class="empty-state">Unable to load portfolio.</p>';
+                });
+
+            // 顶部类别跳转
+            document.querySelectorAll('.jump-bar button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const first = list.querySelector(`.item[data-type="${btn.dataset.jump}"]`);
+                    if (!first) return;
+                    jumpTo(behavior => first.scrollIntoView({ behavior, block: 'start' }));
+                });
+            });
+
+            // 回到顶部
+            const toTop = document.getElementById('to-top');
+            page.addEventListener('scroll', () => {
+                toTop.classList.toggle('show', page.scrollTop > 400);
+            }, { passive: true });
+            toTop.addEventListener('click', () => {
+                jumpTo(behavior => page.scrollTo({ top: 0, behavior }));
+            });
+
+            // 全屏查看:点暗色区域 / × / Esc 关闭
+            const closeLightbox = () => lightbox.classList.remove('active');
+            document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+        })();
+
+        (function () {
+            const modal = document.getElementById('contact-modal');
+            const openBtn = document.getElementById('open-contact');
+            const closeBtn = document.getElementById('close-contact');
+            const open = () => modal.classList.add('active');
+            const close = () => modal.classList.remove('active');
+            openBtn.addEventListener('click', open);
+            closeBtn.addEventListener('click', close);
+            modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+        })();
+    </script>
+</body>
+</html>
